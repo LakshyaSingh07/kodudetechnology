@@ -1,38 +1,32 @@
-import { ExternalLink, Building2, Home, Store, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-import { Link } from "react-router-dom";
+import SectionHeader from "@/components/SectionHeader";
 
 const projects = [
   {
     slug: "tanish-rc",
     title: "Tanish RC",
-    category: "Ecommerce Store",
-    description: "Modern ecommerce website for RC Planes and accessories with seamless shopping experience.",
-    icon: Home,
-    gradient: "from-primary/20 via-accent/10 to-primary/5",
-    features: ["Product Listings", "WhatsApp CTA", "Contact Form"],
+    category: "E-commerce store",
+    description: "Modern e-commerce website for RC planes and accessories with a seamless shopping experience.",
+    features: ["Product listings", "WhatsApp CTA", "Contact form"],
     previewUrl: "https://tanishrc.in",
   },
   {
     slug: "lakshya-singh",
     title: "Lakshya Singh",
-    category: "Portfolio Site",
+    category: "Portfolio site",
     description: "Personal portfolio showcasing projects and skills with a clean, professional design.",
-    icon: Building2,
-    gradient: "from-accent/20 via-primary/10 to-accent/5",
-    features: ["Project Gallery", "About Section", "Lead Capture"],
+    features: ["Project gallery", "About section", "Lead capture"],
     previewUrl: "https://lakshyasingh.com",
-
   },
   {
     slug: "metro-realty",
     title: "Metro Realty",
-    category: "Property Developer",
-    description: "Multi-property showcase with individual project pages and integrated enquiry system.",
-    icon: Store,
-    gradient: "from-primary/15 via-accent/15 to-primary/10",
-    features: ["Multiple Pages", "SEO Optimized", "Mobile First"],
+    category: "Property developer",
+    description: "Multi-property showcase with individual project pages and an integrated enquiry system.",
+    features: ["Multiple pages", "SEO optimized", "Mobile first"],
   },
 ];
 
@@ -40,126 +34,92 @@ const PortfolioSection = () => {
   const { ref, isVisible } = useScrollAnimation();
 
   return (
-    <section 
-      id="portfolio" 
-      className="py-20 lg:py-28 bg-background"
-      ref={ref as React.RefObject<HTMLElement>}
-    >
+    <section id="portfolio" className="relative py-24 lg:py-32" ref={ref as React.RefObject<HTMLElement>}>
       <div className="container mx-auto px-4 lg:px-8">
-        <div className={`max-w-3xl mx-auto text-center mb-16 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-          <span className="text-accent font-semibold text-sm uppercase tracking-wider mb-4 block">
-            Our Work
-          </span>
-          <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-6">
-            Projects We've Delivered
-          </h2>
-          <p className="text-lg text-muted-foreground">
-            Real results for real businesses. Here's a glimpse of our recent work.
-          </p>
-        </div>
+        <SectionHeader
+          eyebrow="Our work"
+          title="Projects we've"
+          highlight="delivered"
+          description="Real results for real businesses. Here's a glimpse of our recent work."
+          isVisible={isVisible}
+        />
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((project, index) => (
             <Link
-              key={project.title}
+              key={project.slug}
               to={`/case-study/${project.slug}`}
-              className={`group block transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
-              style={{ transitionDelay: `${index * 150}ms` }}
+              aria-label={`${project.title} case study`}
+              className={`group block transition-all duration-700 ${isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"}`}
+              style={{ transitionDelay: `${index * 120}ms` }}
             >
-              <div className="bg-card rounded-2xl border border-border overflow-hidden hover:border-primary/50 transition-all duration-500 hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-2">
-                {/* Project Preview */}
-                <div className={`relative h-56 bg-gradient-to-br ${project.gradient} overflow-hidden`}>
-                  {/* Browser Mockup */}
-                  <div className="absolute inset-4 bg-card rounded-lg shadow-lg overflow-hidden border border-border/50 group-hover:scale-[1.02] transition-transform duration-500 flex flex-col">
-                    {/* Browser Header */}
-                    <div className="h-6 bg-secondary flex items-center px-3 gap-1.5 shrink-0">
-                      <div className="w-2 h-2 rounded-full bg-destructive/60" />
-                      <div className="w-2 h-2 rounded-full bg-yellow-500/60" />
-                      <div className="w-2 h-2 rounded-full bg-green-500/60" />
-                      <div className="flex-1 mx-3">
-                        <div className="h-3 bg-muted rounded-full max-w-[120px]" />
-                      </div>
+              <article className="card-modern overflow-hidden transition-transform duration-300 group-hover:-translate-y-1">
+                {/* Preview */}
+                <div className="relative h-56 overflow-hidden border-b border-white/[0.06] bg-gradient-to-br from-primary/15 via-card to-accent/10">
+                  <div className="absolute inset-x-5 bottom-0 top-5 flex flex-col overflow-hidden rounded-t-xl border border-b-0 border-white/[0.08] bg-background shadow-xl transition-transform duration-500 group-hover:scale-[1.02]">
+                    <div className="flex h-7 shrink-0 items-center gap-1.5 border-b border-white/[0.06] px-3">
+                      <span className="h-2 w-2 rounded-full bg-white/15" />
+                      <span className="h-2 w-2 rounded-full bg-white/15" />
+                      <span className="h-2 w-2 rounded-full bg-white/15" />
                     </div>
-                    {/* Live Preview or Fallback */}
                     {project.previewUrl ? (
-                      <div className="relative flex-1 overflow-hidden bg-background">
-                        {/* Force desktop layout by rendering a large viewport and scaling it down */}
+                      <div className="relative flex-1 overflow-hidden">
                         <iframe
-                          title={`${project.title} preview`}
+                          title={`${project.title} website preview`}
                           src={project.previewUrl}
                           loading="lazy"
-                          className="absolute top-0 left-0 w-[1280px] h-[720px] origin-top-left scale-[0.28] md:scale-[0.32] lg:scale-[0.34] border-0 pointer-events-none"
+                          tabIndex={-1}
+                          aria-hidden="true"
+                          className="pointer-events-none absolute left-0 top-0 h-[720px] w-[1280px] origin-top-left scale-[0.28] border-0 md:scale-[0.3] lg:scale-[0.3]"
                           referrerPolicy="no-referrer"
-                          sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-pointer-lock allow-popups-to-escape-sandbox"
+                          sandbox="allow-same-origin allow-scripts"
                         />
                       </div>
                     ) : (
-                      <div className="flex-1 p-3 space-y-2 bg-gradient-to-b from-background/30 to-background/10">
-                        <div className="h-8 bg-primary/10 rounded" />
+                      <div className="flex-1 space-y-2 p-3" aria-hidden="true">
+                        <div className="h-8 rounded bg-primary/15" />
                         <div className="grid grid-cols-3 gap-2">
-                          <div className="h-12 bg-muted rounded" />
-                          <div className="h-12 bg-muted rounded" />
-                          <div className="h-12 bg-muted rounded" />
+                          <div className="h-12 rounded bg-white/[0.05]" />
+                          <div className="h-12 rounded bg-white/[0.05]" />
+                          <div className="h-12 rounded bg-white/[0.05]" />
                         </div>
-                        <div className="h-3 bg-muted rounded w-3/4" />
-                        <div className="h-3 bg-muted rounded w-1/2" />
+                        <div className="h-3 w-3/4 rounded bg-white/[0.05]" />
+                        <div className="h-3 w-1/2 rounded bg-white/[0.05]" />
                       </div>
                     )}
                   </div>
-                  
-                  {/* Icon Overlay */}
-                  <div className="absolute top-4 right-4 w-10 h-10 rounded-xl bg-background/90 flex items-center justify-center shadow-md group-hover:bg-primary group-hover:scale-110 transition-all duration-300">
-                    <project.icon className="text-accent group-hover:text-primary-foreground transition-colors" size={20} />
-                  </div>
-
-                  {/* View Case Study Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center pb-6">
-                    <span className="flex items-center gap-2 text-sm font-medium text-primary">
-                      View Case Study
-                      <ArrowUpRight className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                    </span>
-                  </div>
+                  <span className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-background/80 text-foreground opacity-0 backdrop-blur transition-all duration-300 group-hover:opacity-100">
+                    <ArrowUpRight className="h-4 w-4" />
+                  </span>
                 </div>
 
-                {/* Project Info */}
                 <div className="p-6">
-                  <span className="text-xs font-medium text-accent uppercase tracking-wider">
-                    {project.category}
-                  </span>
-                  <h3 className="text-xl font-bold text-foreground mt-1 mb-2 group-hover:text-primary transition-colors">
-                    {project.title}
-                  </h3>
-                  <p className="text-muted-foreground text-sm mb-4 leading-relaxed">
-                    {project.description}
-                  </p>
-                  
-                  {/* Features */}
-                  <div className="flex flex-wrap gap-2">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-primary">{project.category}</p>
+                  <h3 className="mb-2 mt-1.5 text-xl font-semibold text-foreground">{project.title}</h3>
+                  <p className="mb-5 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
+                  <ul className="flex flex-wrap gap-2">
                     {project.features.map((feature) => (
-                      <span 
+                      <li
                         key={feature}
-                        className="text-xs px-2.5 py-1 rounded-full bg-secondary text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary transition-colors"
+                        className="rounded-full border border-white/[0.08] px-2.5 py-1 text-xs text-muted-foreground"
                       >
                         {feature}
-                      </span>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
-              </div>
+              </article>
             </Link>
           ))}
         </div>
 
-        {/* CTA */}
-        <div className={`text-center mt-12 transition-all duration-700 delay-500 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
-          <p className="text-muted-foreground mb-4">
-            Want to see your business featured here?
-          </p>
-          <Button variant="accent" size="lg" asChild>
-            <a href="#contact">
-              Start Your Project
-              <ExternalLink className="ml-2" size={16} />
-            </a>
+        <div className="mt-14 text-center">
+          <p className="mb-4 text-muted-foreground">Want to see your business featured here?</p>
+          <Button size="lg" asChild>
+            <Link to="/contact">
+              Start your project
+              <ArrowRight />
+            </Link>
           </Button>
         </div>
       </div>

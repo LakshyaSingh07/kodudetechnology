@@ -1,5 +1,6 @@
-import { Code2, Palette, Search, Smartphone, Zap, Shield } from "lucide-react";
+import { Code2, Palette, Search, Smartphone, Zap, Shield, ArrowUpRight } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import SectionHeader from "@/components/SectionHeader";
 
 const services = [
   {
@@ -38,50 +39,31 @@ const ServicesSection = () => {
   const { ref, isVisible } = useScrollAnimation();
 
   return (
-    <section 
-      id="services" 
-      className="py-24 lg:py-32 bg-background relative overflow-hidden"
-      ref={ref as React.RefObject<HTMLElement>}
-    >
-      {/* Subtle glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/3 rounded-full blur-[200px]" />
-      
-      <div className="container mx-auto px-4 lg:px-8 relative z-10">
-        <div className={`max-w-3xl mx-auto text-center mb-20 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-          <span className={`text-primary font-light text-sm uppercase tracking-[0.3em] mb-6 block transition-all duration-700 ${isVisible ? 'opacity-100' : 'opacity-0'}`} style={{ transitionDelay: '0.1s' }}>
-            Services
-          </span>
-          <div className={`luxury-divider mb-8 transition-all duration-700 origin-center ${isVisible ? 'opacity-100 scale-x-100' : 'opacity-0 scale-x-0'}`} style={{ transitionDelay: '0.2s' }} />
-          
-          {/* Text reveal */}
-          <div className="overflow-hidden mb-4">
-            <h2 className={`font-display text-3xl lg:text-5xl font-normal text-foreground leading-tight transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-full'}`} style={{ transitionDelay: '0.3s' }}>
-              Everything Your Business
-            </h2>
-          </div>
-          <div className="overflow-hidden mb-8">
-            <h2 className={`font-display text-3xl lg:text-5xl font-normal leading-tight transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-full'}`} style={{ transitionDelay: '0.4s' }}>
-              <span className="gold-shimmer italic">Needs Online</span>
-            </h2>
-          </div>
-          
-          <p className={`text-lg text-muted-foreground font-light leading-relaxed transition-all duration-1000 ${isVisible ? 'opacity-100' : 'opacity-0'}`} style={{ transitionDelay: '0.5s' }}>
-            Comprehensive web solutions designed to establish trust and generate enquiries.
-          </p>
-        </div>
+    <section id="services" className="relative overflow-hidden py-24 lg:py-32" ref={ref as React.RefObject<HTMLElement>}>
+      <div className="container relative z-10 mx-auto px-4 lg:px-8">
+        <SectionHeader
+          eyebrow="Services"
+          title="Everything your business"
+          highlight="needs online"
+          description="Comprehensive web solutions designed to establish trust and generate enquiries."
+          isVisible={isVisible}
+        />
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {services.map((service, index) => (
             <div
               key={service.title}
-              className={`group card-luxury rounded-lg p-8 lg:p-10 transition-all duration-700 hover-lift ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
-              style={{ transitionDelay: `${0.6 + index * 0.1}s` }}
+              className={`card-modern group p-8 transition-all duration-700 hover:-translate-y-1 ${isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"}`}
+              style={{ transitionDelay: `${0.1 + index * 0.07}s` }}
             >
-              <div className="w-12 h-12 rounded border border-primary/30 flex items-center justify-center mb-6 group-hover:border-primary/60 group-hover:shadow-glow transition-all duration-500">
-                <service.icon className="text-primary" size={22} />
+              <div className="mb-6 flex items-start justify-between">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 ring-1 ring-primary/20 transition-all duration-300 group-hover:bg-gradient-brand group-hover:ring-0">
+                  <service.icon className="text-primary transition-colors group-hover:text-primary-foreground" size={22} />
+                </div>
+                <ArrowUpRight className="h-5 w-5 text-muted-foreground/40 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
               </div>
-              <h3 className="font-display text-xl text-foreground mb-4">{service.title}</h3>
-              <p className="text-muted-foreground font-light leading-relaxed">{service.description}</p>
+              <h3 className="mb-3 text-xl font-semibold text-foreground">{service.title}</h3>
+              <p className="leading-relaxed text-muted-foreground">{service.description}</p>
             </div>
           ))}
         </div>

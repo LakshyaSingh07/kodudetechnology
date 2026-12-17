@@ -1,95 +1,75 @@
-import Navbar from "@/components/Navbar";
 import PricingSection from "@/components/PricingSection";
-import Footer from "@/components/Footer";
-import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import FAQSection from "@/components/FAQSection";
+import PageLayout from "@/components/PageLayout";
+import PageHeader from "@/components/PageHeader";
 import SEO, { generateBreadcrumbSchema } from "@/components/SEO";
+import { packages } from "@/data/pricing";
+import { faqs } from "@/data/faqs";
+import { SITE_URL } from "@/lib/site";
 
-const pricingSchema = {
+const crumbs = [
+  { name: "Home", url: "/" },
+  { name: "Pricing", url: "/pricing" },
+];
+
+const pricingFaqs = faqs.filter((f) =>
+  /cost|Starter|upfront|domain|support|payment/i.test(f.question),
+);
+
+const offerCatalogSchema = {
   "@context": "https://schema.org",
-  "@type": "ItemList",
-  itemListElement: [
-    {
-      "@type": "ListItem",
-      position: 1,
-      item: {
-        "@type": "Product",
-        name: "Starter Package",
-        description: "Single page professional website with responsive design",
-        offers: {
-          "@type": "Offer",
-          price: "5999",
-          priceCurrency: "INR",
-          availability: "https://schema.org/InStock",
-        },
+  "@type": "OfferCatalog",
+  name: "KoDude Technology website packages",
+  url: `${SITE_URL}/pricing`,
+  itemListElement: packages
+    .filter((p) => p.price !== null)
+    .map((p) => ({
+      "@type": "Offer",
+      name: `${p.name} website package`,
+      description: p.description,
+      price: String(p.price),
+      priceCurrency: "INR",
+      availability: "https://schema.org/InStock",
+      url: `${SITE_URL}/pricing`,
+      seller: { "@id": `${SITE_URL}/#organization` },
+      itemOffered: {
+        "@type": "Service",
+        name: `${p.name} website design & development`,
+        description: p.features.join("; "),
+        provider: { "@id": `${SITE_URL}/#organization` },
+        areaServed: { "@type": "Country", name: "India" },
       },
-    },
-    {
-      "@type": "ListItem",
-      position: 2,
-      item: {
-        "@type": "Product",
-        name: "Professional Package",
-        description: "Multi-page website with contact forms and SEO optimization",
-        offers: {
-          "@type": "Offer",
-          price: "11999",
-          priceCurrency: "INR",
-          availability: "https://schema.org/InStock",
-        },
-      },
-    },
-    {
-      "@type": "ListItem",
-      position: 3,
-      item: {
-        "@type": "Product",
-        name: "Business Package",
-        description: "Full-featured website with advanced functionality",
-        offers: {
-          "@type": "Offer",
-          price: "19999",
-          priceCurrency: "INR",
-          availability: "https://schema.org/InStock",
-        },
-      },
-    },
-  ],
+    })),
 };
 
-const Pricing = () => {
-  return (
-    <>
-      <SEO
-        title="Pricing"
-        description="Affordable web development packages starting at ₹5,999. Choose from Starter, Professional, and Business packages designed for Indian businesses and real estate agents."
-        canonical="/pricing"
-        keywords={[
-          "website pricing India",
-          "affordable web development",
-          "website packages",
-          "cheap website design",
-          "web development cost",
-          "real estate website price",
-        ]}
-        structuredData={[
-          generateBreadcrumbSchema([
-            { name: "Home", url: "/" },
-            { name: "Pricing", url: "/pricing" },
-          ]),
-          pricingSchema,
-        ]}
-      />
-
-      <main className="min-h-screen">
-        <Navbar />
-        <div className="pt-20">
-          <PricingSection />
-        </div>
-        <Footer />
-        <FloatingWhatsApp />
-      </main>
-    </>
-  );
-};
+const Pricing = () => (
+  <PageLayout>
+    <SEO
+      title="Website Pricing in India – From ₹5,999"
+      description="Transparent, one-time website pricing: Starter ₹5,999 (1–3 pages) and Premium ₹12,999 (5–8 pages), both with domain, hosting & SSL for a year. Custom quotes for web apps and e-commerce."
+      canonical="/pricing"
+      keywords={[
+        "website price India",
+        "website design cost India",
+        "affordable web development",
+        "website packages",
+        "web development cost Noida",
+      ]}
+      structuredData={[generateBreadcrumbSchema(crumbs), offerCatalogSchema]}
+    />
+    <PageHeader
+      eyebrow="Pricing"
+      title={
+        <>
+          Website pricing that's <span className="text-gradient">simple & honest</span>
+        </>
+      }
+      description="One-time packages with domain, hosting and SSL included. See a free homepage sample before you pay anything."
+      breadcrumbs={crumbs}
+    />
+    <PricingSection />
+    <FAQSection items={pricingFaqs} showAllLink />
+  </PageLayout>
+);
 
 export default Pricing;

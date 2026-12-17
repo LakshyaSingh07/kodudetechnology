@@ -1,166 +1,149 @@
 import { Link } from "react-router-dom";
-import { Mail, Phone, MapPin, ArrowUpRight, Linkedin, Twitter, Instagram, Github } from "lucide-react";
+import { Mail, Phone, MapPin, ArrowUpRight, Instagram, MessageCircle } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { CONTACT, SOCIAL, SITE_TAGLINE, whatsappLink } from "@/lib/site";
+
+const columns = [
+  {
+    title: "Company",
+    links: [
+      { name: "About", href: "/about" },
+      { name: "Why KoDude", href: "/why-us" },
+      { name: "Portfolio", href: "/portfolio" },
+      { name: "Testimonials", href: "/testimonials" },
+      { name: "Blog", href: "/blog" },
+    ],
+  },
+  {
+    title: "Services",
+    links: [
+      { name: "Web Development", href: "/services" },
+      { name: "Pricing", href: "/pricing" },
+      { name: "Our Process", href: "/process" },
+      { name: "FAQ", href: "/faq" },
+      { name: "Contact", href: "/contact" },
+    ],
+  },
+];
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
-  const quickLinks = [
-    { name: "About", href: "/about" },
-    { name: "Services", href: "/services" },
-    { name: "Portfolio", href: "/portfolio" },
-    { name: "Pricing", href: "/pricing" },
-  ];
-
-  const supportLinks = [
-    { name: "FAQ", href: "/faq" },
-    { name: "Process", href: "/process" },
-    { name: "Contact", href: "/contact" },
-    { name: "Testimonials", href: "/testimonials" },
-  ];
-
-  const socialLinks = [
-    { icon: Linkedin, href: "#", label: "LinkedIn" },
-    { icon: Twitter, href: "#", label: "Twitter" },
-    { icon: Instagram, href: "https://www.instagram.com/kodude.in/", label: "Instagram" },
-    { icon: Github, href: "#", label: "GitHub" },
-  ];
-
   return (
-    <footer className="relative bg-gradient-to-b from-background to-navy overflow-hidden">
-      {/* Top decorative border */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
-      
-      {/* Ambient glow effects */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-[150px]" />
-      <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-primary/3 rounded-full blur-[120px]" />
+    <footer className="relative overflow-hidden border-t border-white/[0.06] bg-surface">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
 
-      {/* Main footer content */}
-      <div className="container mx-auto px-4 lg:px-8 relative z-10">
-        {/* CTA Section */}
-        {/* <div className="py-16 border-b border-border/10">
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="font-display text-3xl md:text-4xl lg:text-5xl text-foreground mb-4">
-              Ready to Build Something
-              <span className="text-primary"> Extraordinary?</span>
-            </h2>
-            <p className="text-muted-foreground text-lg mb-8 font-light">
-              Let's transform your vision into a stunning digital reality.
+      <div className="container relative z-10 mx-auto px-4 lg:px-8">
+        {/* CTA band */}
+        <div className="relative -mb-px mt-16 overflow-hidden rounded-3xl border border-white/[0.08] bg-card px-6 py-12 text-center sm:px-12 lg:py-16">
+          <div className="bg-noise-glow pointer-events-none absolute inset-0" aria-hidden="true" />
+          <div className="relative">
+            <p className="text-3xl font-bold text-foreground font-display sm:text-4xl lg:text-5xl">
+              Ready to build something <span className="text-gradient">great?</span>
             </p>
-            <Link 
-              to="/contact" 
-              className="group inline-flex items-center gap-2 bg-gradient-gold text-primary-foreground px-8 py-4 rounded-lg font-medium hover:shadow-gold transition-all duration-500"
-            >
-              Start Your Project
-              <ArrowUpRight className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-            </Link>
-          </div>
-        </div> */}
-
-        {/* Links Grid */}
-        <div className="py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
-          {/* Brand Column */}
-          <div className="lg:col-span-1">
-            <Link to="/" className="flex items-center gap-3 group mb-6">
-              <div className="w-11 h-11 rounded-lg bg-gradient-gold flex items-center justify-center shadow-gold group-hover:shadow-glow transition-all duration-500">
-                <span className="text-primary-foreground font-display font-bold text-xl">K</span>
-              </div>
-              <span className="font-display text-lg text-foreground tracking-wide">KoDude</span>
-            </Link>
-            <p className="text-muted-foreground text-sm font-light leading-relaxed mb-6">
-              Crafting premium digital experiences that elevate brands and captivate audiences.
+            <p className="mx-auto mt-4 max-w-xl text-muted-foreground sm:text-lg">
+              Get a free homepage sample for your business. No payment, no obligation.
             </p>
-            {/* Social Links */}
-            <div className="flex gap-3">
-              {socialLinks.map((social) => (
+            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+              <Button size="lg" asChild>
+                <Link to="/contact">
+                  Start your project
+                  <ArrowUpRight />
+                </Link>
+              </Button>
+              <Button variant="outline" size="lg" asChild>
                 <a
-                  key={social.label}
-                  href={social.href}
-                  aria-label={social.label}
-                  className="w-10 h-10 rounded-lg bg-muted/50 hover:bg-primary/20 flex items-center justify-center text-muted-foreground hover:text-primary transition-all duration-300"
+                  href={whatsappLink("Hi! I'd like to discuss a website for my business.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
-                  <social.icon className="w-4 h-4" />
+                  <MessageCircle />
+                  WhatsApp us
                 </a>
-              ))}
+              </Button>
             </div>
-          </div>
-
-          {/* Quick Links */}
-          <div>
-            <h3 className="font-display text-foreground text-sm uppercase tracking-widest mb-6">Quick Links</h3>
-            <ul className="space-y-3">
-              {quickLinks.map((link) => (
-                <li key={link.name}>
-                  <Link 
-                    to={link.href} 
-                    className="text-muted-foreground hover:text-primary text-sm font-light transition-colors duration-300 inline-flex items-center gap-1 group"
-                  >
-                    {link.name}
-                    <ArrowUpRight className="w-3 h-3 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Support Links */}
-          <div>
-            <h3 className="font-display text-foreground text-sm uppercase tracking-widest mb-6">Support</h3>
-            <ul className="space-y-3">
-              {supportLinks.map((link) => (
-                <li key={link.name}>
-                  <Link 
-                    to={link.href} 
-                    className="text-muted-foreground hover:text-primary text-sm font-light transition-colors duration-300 inline-flex items-center gap-1 group"
-                  >
-                    {link.name}
-                    <ArrowUpRight className="w-3 h-3 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact Info */}
-          <div>
-            <h3 className="font-display text-foreground text-sm uppercase tracking-widest mb-6">Get in Touch</h3>
-            <ul className="space-y-4">
-              <li>
-                <a 
-                  href="mailto:hello@kodude.com" 
-                  className="flex items-center gap-3 text-muted-foreground hover:text-primary text-sm font-light transition-colors duration-300"
-                >
-                  <Mail className="w-4 h-4 text-primary/70" />
-                  kodude.in@gmail.com
-                </a>
-              </li>
-              <li>
-                <a 
-                  href="tel:+918077533278" 
-                  className="flex items-center gap-3 text-muted-foreground hover:text-primary text-sm font-light transition-colors duration-300"
-                >
-                  <Phone className="w-4 h-4 text-primary/70" />
-                  +91 80775 33278
-                </a>
-              </li>
-              <li>
-                <span className="flex items-start gap-3 text-muted-foreground text-sm font-light">
-                  <MapPin className="w-4 h-4 text-primary/70 mt-0.5 shrink-0" />
-                  Noida, India
-                </span>
-              </li>
-            </ul>
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="py-6 border-t border-border/10 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-muted-foreground text-xs font-light tracking-wide">
-            © {currentYear} KoDude Technology. All rights reserved.
-          </p>
-          <div className="flex items-center gap-6 text-xs text-muted-foreground">
-            <Link to="#" className="hover:text-primary transition-colors">Privacy Policy</Link>
-            <Link to="#" className="hover:text-primary transition-colors">Terms of Service</Link>
+        <div className="grid grid-cols-1 gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
+          {/* Brand */}
+          <div>
+            <Link to="/" className="inline-flex items-center gap-2.5" aria-label="KoDude Technology – home">
+              <img src="/logo-96.png" alt="" width={36} height={36} loading="lazy" className="h-9 w-9 rounded-lg" />
+              <img src="/LogoFull.png" alt="KoDude" width={128} height={30} loading="lazy" className="h-[26px] w-auto" />
+            </Link>
+            <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted-foreground">
+              {SITE_TAGLINE}. Modern, SEO-ready websites for businesses across India.
+            </p>
+            <div className="mt-6 flex gap-2">
+              <a
+                href={SOCIAL.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="KoDude on Instagram"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.08] text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
+              >
+                <Instagram className="h-4 w-4" />
+              </a>
+              <a
+                href={whatsappLink("Hi KoDude!")}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Chat with KoDude on WhatsApp"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.08] text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
+              >
+                <MessageCircle className="h-4 w-4" />
+              </a>
+            </div>
           </div>
+
+          {columns.map((col) => (
+            <nav key={col.title} aria-label={col.title}>
+              <h2 className="mb-5 text-sm font-semibold text-foreground">{col.title}</h2>
+              <ul className="space-y-3">
+                {col.links.map((link) => (
+                  <li key={link.href + link.name}>
+                    <Link
+                      to={link.href}
+                      className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    >
+                      {link.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+
+          {/* Contact */}
+          <div>
+            <h2 className="mb-5 text-sm font-semibold text-foreground">Get in touch</h2>
+            <address className="space-y-4 not-italic">
+              <a
+                href={`mailto:${CONTACT.email}`}
+                className="flex items-center gap-3 text-sm text-muted-foreground transition-colors hover:text-foreground"
+              >
+                <Mail className="h-4 w-4 shrink-0 text-primary" />
+                {CONTACT.email}
+              </a>
+              <a
+                href={`tel:${CONTACT.phone.replace(/-/g, "")}`}
+                className="flex items-center gap-3 text-sm text-muted-foreground transition-colors hover:text-foreground"
+              >
+                <Phone className="h-4 w-4 shrink-0 text-primary" />
+                {CONTACT.phoneDisplay}
+              </a>
+              <p className="flex items-center gap-3 text-sm text-muted-foreground">
+                <MapPin className="h-4 w-4 shrink-0 text-primary" />
+                {CONTACT.locality}, {CONTACT.region}, India
+              </p>
+            </address>
+          </div>
+        </div>
+
+        <div className="flex flex-col items-center justify-between gap-3 border-t border-white/[0.06] py-6 text-xs text-muted-foreground md:flex-row">
+          <p>© {currentYear} KoDude Technology. All rights reserved.</p>
+          <p>Web design &amp; development agency · Noida, India</p>
         </div>
       </div>
     </footer>

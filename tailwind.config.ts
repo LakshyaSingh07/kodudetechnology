@@ -14,8 +14,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
-        display: ["Playfair Display", "Georgia", "serif"],
+        sans: ["Inter", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+        display: ["Plus Jakarta Sans", "Inter", "system-ui", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -51,17 +51,7 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        navy: {
-          DEFAULT: "hsl(var(--navy))",
-          light: "hsl(var(--navy-light))",
-          foreground: "hsl(var(--navy-foreground))",
-        },
-        gold: {
-          DEFAULT: "hsl(var(--gold))",
-          light: "hsl(var(--gold-light))",
-        },
-        champagne: "hsl(var(--champagne))",
-        ivory: "hsl(var(--ivory))",
+        surface: "hsl(var(--surface))",
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
@@ -84,7 +74,7 @@ export default {
         lg: "var(--shadow-lg)",
         xl: "var(--shadow-xl)",
         glow: "var(--shadow-glow)",
-        gold: "var(--shadow-gold)",
+        brand: "var(--shadow-brand)",
       },
       keyframes: {
         "accordion-down": {
@@ -147,8 +137,8 @@ export default {
           from: { opacity: "0", filter: "blur(20px)" },
           to: { opacity: "1", filter: "blur(0)" },
         },
-        "gold-shine": {
-          "0%": { backgroundPosition: "200% center" },
+        "gradient-pan": {
+          "0%": { backgroundPosition: "0% center" },
           "100%": { backgroundPosition: "-200% center" },
         },
       },
@@ -168,9 +158,9 @@ export default {
         "text-reveal": "text-reveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards",
         "line-grow": "line-grow 1s cubic-bezier(0.22, 1, 0.36, 1) forwards",
         "fade-blur": "fade-blur 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards",
-        "gold-shine": "gold-shine 3s ease-in-out infinite",
+        "gradient-pan": "gradient-pan 6s linear infinite",
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [require("tailwindcss-animate"), require("@tailwindcss/typography")],
 } satisfies Config;

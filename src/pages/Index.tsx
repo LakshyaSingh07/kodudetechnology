@@ -1,4 +1,3 @@
-import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import AboutSection from "@/components/AboutSection";
 import ServicesSection from "@/components/ServicesSection";
@@ -10,64 +9,46 @@ import ProcessSection from "@/components/ProcessSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import FAQSection from "@/components/FAQSection";
 import ContactSection from "@/components/ContactSection";
-import Footer from "@/components/Footer";
-import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import ChatWidget from "@/components/ChatWidget";
-import SEO, { generateLocalBusinessSchema, generateFAQSchema } from "@/components/SEO";
+import PageLayout from "@/components/PageLayout";
+import SEO, { generateLocalBusinessSchema } from "@/components/SEO";
+import { homeFaqs } from "@/data/faqs";
 
-const homeFAQs = [
-  { question: "How much does a website cost?", answer: "Our packages start at ₹5,999 for a single-page website. Premium multi-page websites start at ₹11,999." },
-  { question: "How long does it take to build a website?", answer: "Most websites are completed within 1-3 weeks depending on complexity and requirements." },
-  { question: "Do you offer a free sample?", answer: "Yes! We create a free homepage sample so you can see our work before committing." },
-];
+const Index = () => (
+  <PageLayout>
+    <SEO
+      title="KoDude Technology – Web Development Agency in Noida, India"
+      description="KoDude Technology builds fast, modern, SEO-ready websites for Indian businesses. Free homepage sample before you pay. Websites from ₹5,999, delivered in about 7 days."
+      canonical="/"
+      keywords={[
+        "KoDude",
+        "KoDude Technology",
+        "web development agency India",
+        "website development company Noida",
+        "website design India",
+        "affordable website design",
+        "business website India",
+        "real estate website design",
+        "e-commerce website development",
+        "WhatsApp integration website",
+        "Lakshya Singh",
+      ]}
+      structuredData={generateLocalBusinessSchema()}
+    />
 
-const Index = () => {
-  return (
-    <>
-      <SEO
-        title="KoDude Technology | Premium Web Development for local Businesses in India"
-        description="KoDude Technology builds modern, high-performing websites for Indian businesses. Get a free homepage sample. Starting at ₹5,999."
-        canonical="/"
-        keywords={[
-          "Lakshya Singh",
-          "KoDude Technology",
-          "KoDude",
-          "web development",
-          "website design",
-          "website development India",
-          "web development India",
-          "real estate website",
-          "property website design",
-          "affordable web design",
-          "business website India",
-          "website for real estate agents",
-          "WhatsApp integration website",
-        ]}
-        structuredData={[
-          generateLocalBusinessSchema(),
-          generateFAQSchema(homeFAQs),
-        ]}
-      />
-
-      <main className="min-h-screen">
-        <Navbar />
-        <HeroSection />
-        <AboutSection />
-        <ServicesSection />
-        <PortfolioSection />
-        <StatsSection />
-        <WhyUsSection />
-        <PricingSection />
-        <ProcessSection />
-        <TestimonialsSection />
-        <FAQSection />
-        <ContactSection />
-        <Footer />
-        <FloatingWhatsApp />
-        <ChatWidget />
-      </main>
-    </>
-  );
-};
+    <HeroSection />
+    <StatsSection />
+    <ServicesSection />
+    <PortfolioSection />
+    <AboutSection />
+    <WhyUsSection />
+    <ProcessSection />
+    <PricingSection />
+    <TestimonialsSection />
+    <FAQSection items={homeFaqs} showAllLink />
+    <ContactSection />
+    <ChatWidget />
+  </PageLayout>
+);
 
 export default Index;

@@ -1,35 +1,36 @@
 import { Check, IndianRupee, Home, FileCheck, Clock, BarChart3 } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import SectionHeader from "@/components/SectionHeader";
 
 const reasons = [
   {
     icon: IndianRupee,
-    title: "Premium at Affordable Pricing",
+    title: "Premium at affordable pricing",
     description: "High-quality designs without the agency price tag. Best value for Indian businesses.",
   },
   {
     icon: Home,
-    title: "User-Focused Design",
-    description: "We design websites with your audience in mind, ensuring clear structure, intuitive navigation, and layouts that guide visitors to take action.",
+    title: "User-focused design",
+    description: "Clear structure, intuitive navigation, and layouts that guide visitors to take action.",
   },
   {
     icon: FileCheck,
-    title: "Free Homepage Sample",
+    title: "Free homepage sample",
     description: "See your website before you commit. We create a free sample so you know exactly what you're getting.",
   },
   {
     icon: Clock,
-    title: "Fast 7-Day Delivery",
+    title: "Fast 7-day delivery",
     description: "Quick turnaround without compromising quality. Your website ready in about a week.",
   },
   {
     icon: BarChart3,
-    title: "Built for Lead Generation",
+    title: "Built for lead generation",
     description: "Strategic WhatsApp CTAs, contact forms, and trust elements designed to convert visitors.",
   },
   {
     icon: Check,
-    title: "Transparent Process",
+    title: "Transparent process",
     description: "No hidden costs. Clear communication at every step. You're always in the loop.",
   },
 ];
@@ -38,47 +39,27 @@ const WhyUsSection = () => {
   const { ref, isVisible } = useScrollAnimation();
 
   return (
-    <section 
-      id="why-us" 
-      className="py-24 lg:py-32 bg-card relative overflow-hidden"
-      ref={ref as React.RefObject<HTMLElement>}
-    >
-      {/* Decorative elements */}
-      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
-      <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
-      <div className="absolute top-1/2 right-0 w-[400px] h-[400px] bg-primary/3 rounded-full blur-[150px]" />
-      
-      <div className="container mx-auto px-4 lg:px-8 relative z-10">
-        <div className={`max-w-3xl mx-auto text-center mb-20 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-          <span className="text-primary font-light text-sm uppercase tracking-[0.3em] mb-6 block">
-            Why Choose Us
-          </span>
-          <div className="luxury-divider mb-8" />
-          <h2 className="font-display text-3xl lg:text-5xl font-normal text-foreground mb-8 leading-tight">
-            What Sets KoDude <br className="hidden lg:block" />
-            <span className="text-gradient italic">Apart</span>
-          </h2>
-          <p className="text-lg text-muted-foreground font-light leading-relaxed">
-            We're not just building websites — we're building your business's digital foundation.
-          </p>
-        </div>
+    <section id="why-us" className="relative overflow-hidden bg-surface py-24 lg:py-32" ref={ref as React.RefObject<HTMLElement>}>
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+      <div className="container relative z-10 mx-auto px-4 lg:px-8">
+        <SectionHeader
+          eyebrow="Why choose us"
+          title="What sets KoDude"
+          highlight="apart"
+          description="We're not just building websites — we're building your business's digital foundation."
+          isVisible={isVisible}
+        />
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid gap-px overflow-hidden rounded-3xl border border-white/[0.06] bg-white/[0.06] md:grid-cols-2 lg:grid-cols-3">
           {reasons.map((reason, index) => (
             <div
               key={reason.title}
-              className={`group card-luxury rounded-lg p-8 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
-              style={{ transitionDelay: `${index * 100}ms` }}
+              className={`group bg-surface p-8 transition-all duration-700 hover:bg-card lg:p-10 ${isVisible ? "opacity-100" : "opacity-0"}`}
+              style={{ transitionDelay: `${index * 80}ms` }}
             >
-              <div className="flex items-start gap-5">
-                <div className="w-12 h-12 rounded border border-primary/30 flex items-center justify-center flex-shrink-0 group-hover:border-primary/60 group-hover:shadow-glow transition-all duration-500">
-                  <reason.icon className="text-primary" size={20} />
-                </div>
-                <div>
-                  <h3 className="font-display text-lg text-foreground mb-3">{reason.title}</h3>
-                  <p className="text-muted-foreground text-sm font-light leading-relaxed">{reason.description}</p>
-                </div>
-              </div>
+              <reason.icon className="mb-5 text-primary" size={24} />
+              <h3 className="mb-2.5 text-lg font-semibold text-foreground">{reason.title}</h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">{reason.description}</p>
             </div>
           ))}
         </div>

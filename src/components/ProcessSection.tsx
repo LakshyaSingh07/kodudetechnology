@@ -1,36 +1,32 @@
 import { FileSearch, ThumbsUp, CreditCard, Laptop, Rocket } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import SectionHeader from "@/components/SectionHeader";
 
-const steps = [
+const processSteps = [
   {
     icon: FileSearch,
-    number: "01",
-    title: "Free Sample",
+    title: "Free sample",
     description: "We create a homepage mockup for you — completely free, no strings attached.",
   },
   {
     icon: ThumbsUp,
-    number: "02",
     title: "Approval",
     description: "Review the sample. Request changes or approve to move forward.",
   },
   {
     icon: CreditCard,
-    number: "03",
-    title: "Advance Payment",
+    title: "50% advance",
     description: "A simple 50% advance to begin the full development process.",
   },
   {
     icon: Laptop,
-    number: "04",
-    title: "Design & Development",
+    title: "Design & development",
     description: "We build your complete website with regular progress updates.",
   },
   {
     icon: Rocket,
-    number: "05",
-    title: "Launch & Support",
-    description: "Your website goes live. We provide 7 days of post-launch support.",
+    title: "Launch & support",
+    description: "Your website goes live, with 7–30 days of post-launch support depending on your package.",
   },
 ];
 
@@ -38,69 +34,39 @@ const ProcessSection = () => {
   const { ref, isVisible } = useScrollAnimation();
 
   return (
-    <section 
-      id="process" 
-      className="py-20 lg:py-28 bg-card"
-      ref={ref as React.RefObject<HTMLElement>}
-    >
+    <section id="process" className="relative py-24 lg:py-32" ref={ref as React.RefObject<HTMLElement>}>
       <div className="container mx-auto px-4 lg:px-8">
-        <div className={`max-w-3xl mx-auto text-center mb-16 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-          <span className="text-accent font-semibold text-sm uppercase tracking-wider mb-4 block">
-            Our Process
-          </span>
-          <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-6">
-            How It Works
-          </h2>
-          <p className="text-lg text-muted-foreground">
-            Simple, transparent, and built for your convenience.
-          </p>
-        </div>
+        <SectionHeader
+          eyebrow="Our process"
+          title="How it"
+          highlight="works"
+          description="Simple, transparent, and built for your convenience."
+          isVisible={isVisible}
+        />
 
-        <div className="max-w-4xl mx-auto">
-          <div className="relative">
-            {/* Connection Line */}
-            <div className={`hidden md:block absolute left-1/2 top-0 bottom-0 w-0.5 bg-border -translate-x-1/2 transition-all duration-1000 origin-top ${isVisible ? 'scale-y-100' : 'scale-y-0'}`} />
-
-            <div className="space-y-8 md:space-y-0">
-              {steps.map((step, index) => (
-                <div
-                  key={step.number}
-                  className={`relative md:grid md:grid-cols-2 md:gap-8 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'} ${
-                    index % 2 === 0 ? "" : "md:direction-rtl"
-                  }`}
-                  style={{ transitionDelay: `${index * 150}ms` }}
-                >
-                  {/* Content */}
-                  <div
-                    className={`flex items-center gap-4 md:gap-6 ${
-                      index % 2 === 0 
-                        ? "md:justify-end md:text-right md:pr-8" 
-                        : "md:col-start-2 md:pl-8"
-                    }`}
-                  >
-                    <div className={`flex items-center gap-4 ${index % 2 === 0 ? "md:flex-row-reverse" : ""}`}>
-                      <div className="w-14 h-14 rounded-2xl bg-accent/10 flex items-center justify-center flex-shrink-0">
-                        <step.icon className="text-accent" size={24} />
-                      </div>
-                      <div>
-                        <span className="text-accent font-bold text-sm">{step.number}</span>
-                        <h3 className="text-xl font-bold text-foreground">{step.title}</h3>
-                        <p className="text-muted-foreground mt-1">{step.description}</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Center Dot */}
-                  <div className={`hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-accent border-4 border-card transition-all duration-500 ${isVisible ? 'scale-100' : 'scale-0'}`} style={{ transitionDelay: `${index * 150 + 200}ms` }} />
-
-                  {/* Empty space for alternating layout */}
-                  {index % 2 === 0 ? (
-                    <div className="hidden md:block" />
-                  ) : null}
-                </div>
-              ))}
-            </div>
-          </div>
+        <div className="relative">
+        <div
+          className={`pointer-events-none absolute left-0 right-0 top-[2.25rem] hidden h-px origin-left bg-gradient-to-r from-primary/60 via-accent/40 to-transparent transition-transform duration-1000 lg:block ${isVisible ? "scale-x-100" : "scale-x-0"}`}
+          aria-hidden="true"
+        />
+        <ol className="grid gap-8 md:grid-cols-2 lg:grid-cols-5 lg:gap-4">
+          {processSteps.map((step, index) => (
+            <li
+              key={step.title}
+              className={`relative transition-all duration-700 ${isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"}`}
+              style={{ transitionDelay: `${index * 120}ms` }}
+            >
+              <div className="relative z-10 mb-6 flex h-[4.5rem] w-[4.5rem] items-center justify-center rounded-2xl border border-white/[0.08] bg-card shadow-lg">
+                <step.icon className="text-primary" size={26} />
+                <span className="absolute -right-2 -top-2 flex h-7 w-7 items-center justify-center rounded-full bg-gradient-brand text-xs font-bold text-primary-foreground">
+                  {index + 1}
+                </span>
+              </div>
+              <h3 className="mb-2 text-lg font-semibold text-foreground">{step.title}</h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">{step.description}</p>
+            </li>
+          ))}
+        </ol>
         </div>
       </div>
     </section>

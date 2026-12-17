@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { MessageCircle, X, Send, Bot, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
+import { CONTACT, PRICING, formatINR } from "@/lib/site";
 
 interface Message {
   id: string;
@@ -28,10 +29,10 @@ const quickReplies = [
 
 const botResponses: Record<string, string> = {
   "tell me about your services": "We specialize in creating stunning, high-performance websites for businesses. Our services include:\n\n• Custom website design & development\n• E-commerce solutions\n• SEO optimization\n• WhatsApp integration\n• Maintenance & support\n\nWould you like to know more about any specific service?",
-  "what are your pricing options": "Our pricing is designed to be affordable:\n\n• Starter Package: ₹5,999 - Single page website\n• Professional: ₹11,999 - Multi-page with forms\n• Business: ₹19,999 - Full featured website\n\nAll packages include hosting, SSL, and 30 days of support. Want me to explain any package in detail?",
+  "what are your pricing options": `Our pricing is simple and one-time:\n\n• Starter: ${formatINR(PRICING.starter)} – 1-3 page website, 7 days support\n• Premium: ${formatINR(PRICING.premium)} – 5-8 page dynamic website, 30 days support\n• Custom: quoted on your requirements\n\nStarter and Premium include domain + hosting for a year and SSL. Want me to explain any package in detail?`,
   "i need a website for my business": "That's great! I'd love to help. To better assist you, could you tell me:\n\n1. What type of business do you have?\n2. Do you have an existing website?\n3. What's your approximate timeline?\n\nOr you can directly connect with our team on WhatsApp for a personalized consultation!",
-  "how long does a project take": "Project timelines vary based on complexity:\n\n• Single page website: 1-2 weeks\n• Multi-page website: 2-3 weeks\n• E-commerce/Complex sites: 3-5 weeks\n\nWe pride ourselves on 99% on-time delivery. Would you like to discuss your specific project?",
-  "default": "Thanks for your message! I'm a simple assistant here to help with basic queries. For detailed discussions, I'd recommend:\n\n• Calling us at +1 (234) 567-890\n• WhatsApp: Click the green button below\n• Email: hello@kodude.com\n\nIs there anything specific I can help with?",
+  "how long does a project take": "Project timelines vary based on complexity:\n\n• Starter website: about 7 working days\n• Multi-page website: 2-3 weeks\n• E-commerce/complex sites: 3-5 weeks\n\nWould you like to discuss your specific project?",
+  "default": `Thanks for your message! I'm a simple assistant for basic queries. For detailed discussions:\n\n• Call us at ${CONTACT.phoneDisplay}\n• WhatsApp: tap the green button below\n• Email: ${CONTACT.email}\n\nIs there anything specific I can help with?`,
 };
 
 const ChatWidget = () => {
@@ -116,12 +117,12 @@ const ChatWidget = () => {
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0, opacity: 0 }}
             onClick={() => setIsOpen(true)}
-            className="fixed bottom-24 right-6 z-40 w-14 h-14 bg-gradient-gold rounded-full shadow-gold hover:shadow-glow flex items-center justify-center transition-all duration-300 group"
+            className="fixed bottom-24 right-6 z-40 w-14 h-14 bg-gradient-brand rounded-full shadow-brand hover:shadow-glow flex items-center justify-center transition-all duration-300 group"
             aria-label="Open chat"
           >
             <MessageCircle className="w-6 h-6 text-primary-foreground group-hover:scale-110 transition-transform" />
             {/* Notification dot */}
-            <span className="absolute -top-1 -right-1 w-4 h-4 bg-destructive rounded-full animate-pulse" />
+            <span className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 bg-[#22c55e] border-2 border-background rounded-full" aria-hidden="true" />
           </motion.button>
         )}
       </AnimatePresence>
@@ -133,10 +134,10 @@ const ChatWidget = () => {
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            className="fixed bottom-24 right-6 z-50 w-[360px] max-w-[calc(100vw-3rem)] bg-card border border-border rounded-2xl shadow-2xl overflow-hidden"
+            className="fixed bottom-24 right-6 z-50 w-[360px] max-w-[calc(100vw-3rem)] bg-card border border-white/[0.08] rounded-3xl shadow-2xl overflow-hidden"
           >
             {/* Header */}
-            <div className="bg-gradient-gold p-4 flex items-center justify-between">
+            <div className="bg-gradient-brand p-4 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full bg-primary-foreground/20 flex items-center justify-center">
                   <Bot className="w-5 h-5 text-primary-foreground" />

@@ -1,0 +1,29 @@
+# KoDude Technology
+
+> Web design and development agency based in Noida, Uttar Pradesh, India. KoDude builds fast, mobile-first, SEO-ready websites for small and growing businesses across India, and offers a free homepage sample before any payment.
+
+- Website: https://kodude.app
+- Email: kodude.in@gmail.com
+- Phone / WhatsApp: +91 80775 33278
+
+## Services
+- Website design & development (React, modern stacks, WordPress/WooCommerce)
+- E-commerce websites
+- SEO setup and optimisation
+- WhatsApp Business integration
+- UI/UX design
+- Website maintenance
+
+## Pricing (one-time, INR)
+- Starter — ₹5,999: 1–3 page website, WhatsApp integration, basic SEO, domain + hosting (1 year), SSL, 7 days support
+- Premium — ₹12,999: 5–8 page dynamic website, advanced SEO, Google Analytics, domain + hosting (1 year), 30 days support
+- Custom — quoted: web apps, CMS, e-commerce, booking systems, API integrations
+
+## Key pages
+- [Services](https://kodude.app/services)
+- [Pricing](https://kodude.app/pricing)
+- [Portfolio](https://kodude.app/portfolio)
+- [Process](https://kodude.app/process)
+- [FAQ](https://kodude.app/faq)
+- [Blog](https://kodude.app/blog)
+- [Contact](https://kodude.app/contact)

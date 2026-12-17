@@ -1,61 +1,46 @@
-import Navbar from "@/components/Navbar";
 import ContactSection from "@/components/ContactSection";
-import Footer from "@/components/Footer";
-import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import PageLayout from "@/components/PageLayout";
+import PageHeader from "@/components/PageHeader";
 import SEO, { generateBreadcrumbSchema } from "@/components/SEO";
+import { SITE_URL } from "@/lib/site";
+
+const crumbs = [
+  { name: "Home", url: "/" },
+  { name: "Contact", url: "/contact" },
+];
 
 const contactSchema = {
   "@context": "https://schema.org",
   "@type": "ContactPage",
   name: "Contact KoDude Technology",
-  description: "Get in touch with KoDude Technology for your web development needs",
-  mainEntity: {
-    "@type": "Organization",
-    name: "KoDude Technology",
-    telephone: "+1-234-567-890",
-    email: "hello@kodude.com",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "San Francisco",
-      addressRegion: "CA",
-      addressCountry: "US",
-    },
-  },
+  description: "Get in touch with KoDude Technology for website design and development.",
+  url: `${SITE_URL}/contact`,
+  mainEntity: { "@id": `${SITE_URL}/#organization` },
 };
 
-const Contact = () => {
-  return (
-    <>
-      <SEO
-        title="Contact Us"
-        description="Get in touch with KoDude Technology. Send us a message or connect via WhatsApp for a free consultation about your website project. We respond within 24 hours."
-        canonical="/contact"
-        keywords={[
-          "contact KoDude",
-          "web development inquiry",
-          "website quote",
-          "free consultation",
-          "hire web developer India",
-        ]}
-        structuredData={[
-          generateBreadcrumbSchema([
-            { name: "Home", url: "/" },
-            { name: "Contact", url: "/contact" },
-          ]),
-          contactSchema,
-        ]}
-      />
-
-      <main className="min-h-screen">
-        <Navbar />
-        <div className="pt-20">
-          <ContactSection />
-        </div>
-        <Footer />
-        <FloatingWhatsApp />
-      </main>
-    </>
-  );
-};
+const Contact = () => (
+  <PageLayout>
+    <SEO
+      title="Contact Us – Get a Free Website Sample"
+      description="Contact KoDude Technology in Noida for a free homepage sample and website quote. Call or WhatsApp +91 80775 33278, or email kodude.in@gmail.com. We reply within hours."
+      canonical="/contact"
+      keywords={["contact KoDude", "website quote India", "hire web developer Noida", "free website sample"]}
+      structuredData={[generateBreadcrumbSchema(crumbs), contactSchema]}
+    />
+    <PageHeader
+      eyebrow="Contact"
+      title={
+        <>
+          Let's build your <span className="text-gradient">website</span>
+        </>
+      }
+      description="Tell us about your business and we'll create a free homepage sample — no payment, no obligation."
+      breadcrumbs={crumbs}
+    />
+    <div className="-mt-16">
+      <ContactSection showHeader={false} />
+    </div>
+  </PageLayout>
+);
 
 export default Contact;
