@@ -4,7 +4,7 @@
 User-agent: *
 Allow: /
 
-# AI assistants & AI search (lets ChatGPT, Perplexity, Claude, Gemini etc.
+# AI assistants & AI search (lets ChatGPT, Perplexity, Gemini etc.
 # discover and recommend KoDude). To opt out of AI *training* only, uncomment:
 # User-agent: GPTBot
 # Disallow: /
