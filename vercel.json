@@ -15,12 +15,6 @@
       "permanent": true
     },
     {
-      "source": "/:path*",
-      "has": [{ "type": "host", "value": "www.kodude.app" }],
-      "destination": "https://kodude.app/:path*",
-      "permanent": true
-    },
-    {
       "source": "/blog/website-design-trends-2024",
       "destination": "/blog/website-design-trends-2026",
       "permanent": true

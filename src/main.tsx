@@ -18,7 +18,7 @@ const app = (
 );
 
 // Pages are prerendered to static HTML at build time; hydrate when markup is present.
-if (container.hasChildNodes()) {
+if (container.firstElementChild) {
   hydrateRoot(container, app);
 } else {
   createRoot(container).render(app);
