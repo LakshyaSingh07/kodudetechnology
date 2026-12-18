@@ -3,18 +3,6 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/:path*",
-      "has": [{ "type": "host", "value": "kodude.in" }],
-      "destination": "https://kodude.app/:path*",
-      "permanent": true
-    },
-    {
-      "source": "/:path*",
-      "has": [{ "type": "host", "value": "www.kodude.in" }],
-      "destination": "https://kodude.app/:path*",
-      "permanent": true
-    },
-    {
       "source": "/blog/website-design-trends-2024",
       "destination": "/blog/website-design-trends-2026",
       "permanent": true
