@@ -1,5 +1,5 @@
 import type { ElementType } from "react";
-import { TrendingUp, Users, Clock, Target } from "lucide-react";
+import { TrendingUp, Users, Clock, Target, Code2, Layers, Smartphone } from "lucide-react";
 
 export interface CaseStudyData {
   title: string;
@@ -51,38 +51,38 @@ export const caseStudies: Record<string, CaseStudyData> = {
     },
   },
   "lakshya-singh": {
-    title: "LakshyaSingh.com",
-    client: "Lakshya Singh",
-    category: "Personal Portfolio Website",
+    title: "Lakshya Singh – Developer Portfolio",
+    client: "Lakshya Singh (in-house)",
+    category: "In-house project · Personal portfolio",
     duration: "3 weeks",
     gradient: "from-primary/30 via-accent/20 to-primary/10",
     overview:
-      "LakshyaSingh.com is a personal portfolio website built to showcase professional skills, projects, and services as a developer and designer. The goal was to create a modern, high-performance digital presence that reflects personal branding while serving as a strong lead-generation platform.",
+      "An in-house project: the personal portfolio of KoDude's founder, Lakshya Singh. Built from scratch to present projects, skills and services as a developer and designer — and to serve as a working testbed for the design and engineering approach we now bring to every client website.",
     challenge:
-      "Lakshya needed a portfolio that stood out in a competitive freelance and tech market. Existing platforms did not offer enough flexibility in performance, customization, and scalability. The challenge was to build a fast, visually appealing website that clearly communicates expertise and converts visitors into inquiries.",
+      "A developer's portfolio is judged on the details: how fast it loads, how it feels on a phone, and how clearly it explains what you do. Off-the-shelf portfolio builders couldn't deliver the performance, flexibility or custom interactions needed, and a template would have undercut the very skills the site was meant to prove.",
     solution:
-      "We designed and developed a fully custom portfolio website using the MERN stack. The site focuses on clean UI, smooth animations, and optimized performance. Dynamic project sections, service highlights, and clear CTAs were implemented to strengthen personal branding and improve client engagement.",
+      "We designed and built a fully custom site on the MERN stack (MongoDB, Express, React, Node.js). The layout puts projects front and centre with dynamic project sections, pairs a clean UI with smooth scroll animations, and keeps a clear path to the contact form on every page. SEO-friendly structure and performance tuning were part of the build from day one, not bolted on afterwards.",
     results: [
-      { label: "Increase in Profile Views", value: "90%+", icon: TrendingUp },
-      { label: "Project Page Visits", value: "5,000+", icon: Users },
-      { label: "Average Time on Site", value: "4.2min", icon: Clock },
-      { label: "Client Inquiries", value: "95%+", icon: Target },
+      { label: "Design to launch", value: "3 weeks", icon: Clock },
+      { label: "Full-stack JavaScript build", value: "MERN", icon: Code2 },
+      { label: "Custom code, no templates", value: "100%", icon: Layers },
+      { label: "Responsive on every device", value: "Mobile-first", icon: Smartphone },
     ],
     features: [
       "MERN stack architecture (MongoDB, Express, React, Node.js)",
       "Modern, responsive UI design",
       "Dynamic project and case study sections",
       "Smooth animations and scroll effects",
-      "SEO-optimized structure",
-      "Fast loading and performance optimization",
-      "Contact and inquiry form integration",
-      "Scalable architecture for future expansion",
+      "SEO-friendly page structure",
+      "Performance-tuned for fast loading",
+      "Contact and enquiry form integration",
+      "Architecture that scales as new work is added",
     ],
     testimonial: {
       quote:
-        "This portfolio truly represents my skills and personality as a developer. It has helped me attract better clients and showcase my work in a much more professional way. The performance and design exceeded my expectations.",
+        "My own portfolio is where I try every idea before it reaches a client — custom builds instead of templates, speed treated as a feature, and layouts designed around one goal: getting the right people to get in touch. It's the same process every KoDude project goes through.",
       author: "Lakshya Singh",
-      role: "Developer & Founder, KoDude Technology",
+      role: "Founder's note · KoDude Technology",
     },
   },
   "metro-realty": {

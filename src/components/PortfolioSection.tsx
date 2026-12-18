@@ -16,9 +16,9 @@ const projects = [
   {
     slug: "lakshya-singh",
     title: "Lakshya Singh",
-    category: "Portfolio site",
-    description: "Personal portfolio showcasing projects and skills with a clean, professional design.",
-    features: ["Project gallery", "About section", "Lead capture"],
+    category: "In-house · Portfolio site",
+    description: "Our founder's custom-built MERN portfolio — the testbed for the process we use on every client site.",
+    features: ["Custom MERN build", "Dynamic projects", "Enquiry form"],
   },
   {
     slug: "metro-realty",

@@ -88,7 +88,9 @@ const CaseStudy = () => {
             {study.results.map((result) => (
               <div key={result.label} className="flex flex-col p-6 text-center lg:p-8">
                 <dt className="order-last mt-2 text-sm text-muted-foreground">{result.label}</dt>
-                <dd className="font-display text-3xl font-extrabold md:text-4xl">
+                <dd
+                  className={`font-display font-extrabold ${result.value.length > 7 ? "text-2xl md:text-3xl" : "text-3xl md:text-4xl"}`}
+                >
                   <result.icon className="mx-auto mb-3 h-5 w-5 text-primary" aria-hidden="true" />
                   <span className="text-gradient">{result.value}</span>
                 </dd>

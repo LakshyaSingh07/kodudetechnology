@@ -12,14 +12,6 @@ const testimonials = [
     rating: 5,
   },
   {
-    name: "Lakshya Singh",
-    role: "Developer & Founder",
-    location: "India",
-    content:
-      "The portfolio website built by KoDude Technology perfectly represents my skills and personal brand. The clean design, strong performance, and smooth user experience have helped me attract better clients and showcase my work effectively.",
-    rating: 5,
-  },
-  {
     name: "Vikram Singh",
     role: "Builder",
     location: "Pune",
@@ -43,7 +35,7 @@ const TestimonialsSection = () => {
           isVisible={isVisible}
         />
 
-        <div className="grid gap-5 md:grid-cols-3 lg:gap-6">
+        <div className="mx-auto grid max-w-5xl gap-5 md:grid-cols-2 lg:gap-6">
           {testimonials.map((t, index) => (
             <figure
               key={t.name}
