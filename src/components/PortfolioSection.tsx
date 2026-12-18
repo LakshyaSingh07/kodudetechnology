@@ -11,7 +11,7 @@ const projects = [
     category: "E-commerce store",
     description: "Modern e-commerce website for RC planes and accessories with a seamless shopping experience.",
     features: ["Product listings", "WhatsApp CTA", "Contact form"],
-    previewUrl: "https://tanishrc.in",
+    image: "/portfolio/tanish-rc.jpg",
   },
   {
     slug: "lakshya-singh",
@@ -19,7 +19,6 @@ const projects = [
     category: "Portfolio site",
     description: "Personal portfolio showcasing projects and skills with a clean, professional design.",
     features: ["Project gallery", "About section", "Lead capture"],
-    previewUrl: "https://lakshyasingh.com",
   },
   {
     slug: "metro-realty",
@@ -62,17 +61,16 @@ const PortfolioSection = () => {
                       <span className="h-2 w-2 rounded-full bg-white/15" />
                       <span className="h-2 w-2 rounded-full bg-white/15" />
                     </div>
-                    {project.previewUrl ? (
+                    {project.image ? (
                       <div className="relative flex-1 overflow-hidden">
-                        <iframe
-                          title={`${project.title} website preview`}
-                          src={project.previewUrl}
+                        <img
+                          src={project.image}
+                          alt={`${project.title} website homepage designed by KoDude Technology`}
+                          width={800}
+                          height={450}
                           loading="lazy"
-                          tabIndex={-1}
-                          aria-hidden="true"
-                          className="pointer-events-none absolute left-0 top-0 h-[720px] w-[1280px] origin-top-left scale-[0.28] border-0 md:scale-[0.3] lg:scale-[0.3]"
-                          referrerPolicy="no-referrer"
-                          sandbox="allow-same-origin allow-scripts"
+                          decoding="async"
+                          className="absolute inset-0 h-full w-full object-cover object-top"
                         />
                       </div>
                     ) : (
